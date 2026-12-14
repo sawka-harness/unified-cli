@@ -1,0 +1,30 @@
+pipeline:
+  id: pipeline_sawka_harness_unified_cli_build_5e72
+  name: pipeline_sawka_harness_unified_cli_build_5e72
+  stages:
+    - name: Verify
+      id: verify
+      runtime: cloud
+      platform:
+        os: linux
+        arch: amd64
+      clone:
+        enabled: true
+      cache:
+        enabled: true
+      steps:
+        - name: Shell Syntax Check
+          id: shell_syntax_check
+          run:
+            shell: bash
+            script: |-
+              set -eu
+              sh --version 2>/dev/null || true
+              bash --version | head -n 1
+              # Repository ships only a POSIX /bin/sh installer (install.sh).
+              # No build system or tests are defined, so validate shell syntax.
+              sh -n install.sh
+              bash -n install.sh
+              echo "install.sh syntax OK"
+  tags:
+    onboarding: "true"
